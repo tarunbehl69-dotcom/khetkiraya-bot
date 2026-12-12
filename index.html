@@ -304,8 +304,8 @@ df-messenger{z-index:999;position:fixed;--df-messenger-bot-message:#ffffff;--df-
   const m=document.querySelector('df-messenger');
   const icon=m&&m.shadowRoot?deep(m.shadowRoot,'#widgetIcon')[0]:null;
   if(!icon){if(tries<20)setTimeout(()=>ask(q,tries+1),300);return}
-  const cw=deep(m.shadowRoot,'.chat-wrapper')[0];
-  if(!cw||!cw.classList.contains('chat-open'))icon.click();
+  if(typeof m.maximizeChat==='function'){try{m.maximizeChat()}catch(e){icon.click()}}
+  else{const cw=deep(m.shadowRoot,'.chat-wrapper')[0];if(!cw||!cw.classList.contains('chat-open')||cw.classList.contains('chat-min'))icon.click()}
   if(!q)return;
   setTimeout(()=>{const i=deep(m.shadowRoot,'input')[0];if(!i)return;i.value=q;i.dispatchEvent(new Event('input',{bubbles:true,composed:true}));['keypress','keydown'].forEach(t=>i.dispatchEvent(new KeyboardEvent(t,{key:'Enter',keyCode:13,which:13,bubbles:true,composed:true})))},450);
  };
