@@ -39,6 +39,8 @@ button{font:inherit;cursor:pointer}
 .top nav{display:flex;align-items:center;gap:20px;font-weight:600}
 .top nav a{text-decoration:none}
 .top nav a:hover{text-decoration:underline}
+.lang{display:flex;align-items:center;gap:8px;font-weight:600}
+.lang select{min-height:44px;padding:6px 34px 6px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e2b20' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;font:600 16px Mukta,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .pitch{position:absolute;z-index:2;left:max(24px,calc((100vw - 1180px)/2 + 20px));top:118px;max-width:470px;pointer-events:none}
 .fade{position:absolute;z-index:1;top:0;bottom:0;left:0;width:min(58%,820px);background:linear-gradient(90deg,rgba(223,243,251,.94) 0 58%,rgba(223,243,251,0));pointer-events:none}
 .pitch>*{pointer-events:auto}
@@ -63,7 +65,8 @@ button{font:inherit;cursor:pointer}
  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
  .top{position:relative;padding:14px 16px}
  .top nav a{display:none}
- .top .btn{font-size:16px;min-height:44px;padding:8px 16px;white-space:nowrap}
+ .top .btn{display:none}
+ .lang span{display:none}
  .fade{display:none}
  .brand{font-size:24px}
  .logo svg{width:44px;height:44px}
@@ -94,6 +97,9 @@ button{font:inherit;cursor:pointer}
   <nav>
    <a href="#machines">Machines</a>
    <a href="#kaise">Kaise kaam karta hai</a>
+   <label class="lang"><span>Bhasha</span><select id="lang" aria-label="Chat ki bhasha chuniye">
+    <option value="en">Hinglish</option><option value="hi">हिंदी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option>
+   </select></label>
    <button class="btn red" data-ask="">Chat karein</button>
   </nav>
  </div>
@@ -101,7 +107,7 @@ button{font:inherit;cursor:pointer}
   <h1>Kheti ki machine, ab kiraye pe.</h1>
   <p>Tractor, harvester, rotavator. Apne gaon mein, sahi rate pe. Bas chat mein likhiye ki kya chahiye.</p>
   <div class="cta">
-   <button class="btn red" data-ask="mujhe tractor chahiye">Tractor book karein</button>
+   <button class="btn red" data-ask="book:tractor">Tractor book karein</button>
    <a class="btn" href="#machines">Sab machines dekhein</a>
   </div>
  </div>
@@ -192,7 +198,7 @@ df-messenger{z-index:999;position:fixed;--df-messenger-bot-message:#ffffff;--df-
   <div>
    <h2>Aapki machine khali khadi hai?</h2>
    <p>Tractor, harvester ya rotavator KhetKiraya pe daaliye. Aas paas ke kisaan kiraye pe lenge aur aapki kamai hogi.</p>
-   <button class="btn red" data-ask="mujhe apna tractor kiraye pe dena hai">Apni machine list karein</button>
+   <button class="btn red" data-ask="list">Apni machine list karein</button>
   </div>
   <svg viewBox="0 0 300 175" aria-hidden="true"><use href="#ill-tractor"/></svg>
  </div>
@@ -283,7 +289,7 @@ df-messenger{z-index:999;position:fixed;--df-messenger-bot-message:#ffffff;--df-
 </svg>
 
 <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-<df-messenger intent="WELCOME" chat-title="KhetKiraya" chat-icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2231%22%20fill%3D%22%23f2c14e%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22%23d33a2c%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M32%2044V30%22%20stroke%3D%22%231f5130%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2033c-6%200-10-4-10-10%206%200%2010%204%2010%2010z%22%20fill%3D%22%233e8e41%22%2F%3E%3Cpath%20d%3D%22M32%2030c0-6%204-10%2010-10%200%206-4%2010-10%2010z%22%20fill%3D%22%233e8e41%22%2F%3E%3C%2Fsvg%3E" agent-id="fcfe037a-f972-4425-b9c3-39645da05bf1" language-code="en"></df-messenger>
+
 
 <script>
 {
@@ -297,13 +303,25 @@ df-messenger{z-index:999;position:fixed;--df-messenger-bot-message:#ffffff;--df-
  ];
  window.KK_MACHINES=M;
  const vb={harvester:'0 0 300 200'};
- document.getElementById('grid').innerHTML=M.map(m=>`<article class="card"><div class="art"><svg viewBox="${vb[m.k]||'0 0 300 175'}" role="img" aria-label="${m.n} illustration"><use href="#ill-${m.k}"/></svg></div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${m.r}</span><button class="btn red" data-ask="${m.q}">Book karein</button></div></div></article>`).join('');
+ document.getElementById('grid').innerHTML=M.map(m=>`<article class="card"><div class="art"><svg viewBox="${vb[m.k]||'0 0 300 175'}" role="img" aria-label="${m.n} illustration"><use href="#ill-${m.k}"/></svg></div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${m.r}</span><button class="btn red" data-ask="book:${m.k}">Book karein</button></div></div></article>`).join('');
 
+ const NAMES={tractor:['tractor','ट्रैक्टर','ਟਰੈਕਟਰ','ट्रॅक्टर','ટ્રેક્ટર'],harvester:['harvester','हार्वेस्टर','ਹਾਰਵੈਸਟਰ','हार्वेस्टर','હાર્વેસ્ટર'],rotavator:['rotavator','रोटावेटर','ਰੋਟਾਵੇਟਰ','रोटाव्हेटर','રોટાવેટર'],thresher:['thresher','थ्रेशर','ਥਰੈਸ਼ਰ','मळणी यंत्र','થ્રેશર'],sprayer:['sprayer','स्प्रेयर','ਸਪਰੇਅਰ','फवारणी यंत्र','સ્પ્રેયર'],trolley:['trolley','ट्रॉली','ਟਰਾਲੀ','ट्रॉली','ટ્રોલી']};
+ const LI={en:0,hi:1,pa:2,mr:3,gu:4};
+ const BOOK={en:n=>`mujhe ${n} chahiye`,hi:n=>`मुझे ${n} चाहिए`,pa:n=>`ਮੈਨੂੰ ${n} ਚਾਹੀਦਾ ਹੈ`,mr:n=>`मला ${n} हवा आहे`,gu:n=>`મારે ${n} જોઈએ છે`};
+ const LIST={en:'mujhe apna tractor kiraye pe dena hai',hi:'मुझे अपना ट्रैक्टर किराये पर देना है',pa:'ਮੈਂ ਆਪਣਾ ਟਰੈਕਟਰ ਕਿਰਾਏ ਤੇ ਦੇਣਾ ਹੈ',mr:'मला माझा ट्रॅक्टर भाड्याने द्यायचा आहे',gu:'મારે મારું ટ્રેક્ટર ભાડે આપવું છે'};
+ const TITLE={en:'KhetKiraya',hi:'खेतकिराया',pa:'ਖੇਤਕਿਰਾਇਆ',mr:'खेतकिराया',gu:'ખેતકિરાયા'};
+ let lang='en';try{lang=localStorage.getItem('kk-lang')||'en'}catch(e){}
+ if(!(lang in LI))lang='en';
+ const toText=key=>{if(!key)return '';if(key==='list')return LIST[lang];if(key.startsWith('book:')){const n=NAMES[key.slice(5)];return BOOK[lang](n?n[LI[lang]]:key.slice(5))}return key};
+ const mount=()=>{const old=document.querySelector('df-messenger');if(old)old.remove();const m=document.createElement('df-messenger');m.setAttribute('intent','WELCOME');m.setAttribute('chat-title',TITLE[lang]);m.setAttribute('chat-icon','data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2231%22%20fill%3D%22%23f2c14e%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22%23d33a2c%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M32%2044V30%22%20stroke%3D%22%231f5130%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2033c-6%200-10-4-10-10%206%200%2010%204%2010%2010z%22%20fill%3D%22%233e8e41%22%2F%3E%3Cpath%20d%3D%22M32%2030c0-6%204-10%2010-10%200%206-4%2010-10%2010z%22%20fill%3D%22%233e8e41%22%2F%3E%3C%2Fsvg%3E');m.setAttribute('agent-id','fcfe037a-f972-4425-b9c3-39645da05bf1');m.setAttribute('language-code',lang);document.body.appendChild(m)};
+ const sel=document.getElementById('lang');sel.value=lang;
+ sel.addEventListener('change',()=>{lang=sel.value;try{localStorage.setItem('kk-lang',lang)}catch(e){};document.documentElement.lang=lang==='en'?'en':lang;mount();setTimeout(()=>ask(''),900)});
+ mount();
  const deep=(root,sel)=>{const out=[];const walk=r=>{r.querySelectorAll(sel).forEach(e=>out.push(e));r.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)walk(e.shadowRoot)})};walk(root);return out};
- const ask=(q,tries=0)=>{
+ const ask=(key,tries=0)=>{const q=toText(key);
   const m=document.querySelector('df-messenger');
   const icon=m&&m.shadowRoot?deep(m.shadowRoot,'#widgetIcon')[0]:null;
-  if(!icon){if(tries<20)setTimeout(()=>ask(q,tries+1),300);return}
+  if(!icon){if(tries<20)setTimeout(()=>ask(key,tries+1),300);return}
   if(typeof m.maximizeChat==='function'){try{m.maximizeChat()}catch(e){icon.click()}}
   else{const cw=deep(m.shadowRoot,'.chat-wrapper')[0];if(!cw||!cw.classList.contains('chat-open')||cw.classList.contains('chat-min'))icon.click()}
   document.getElementById('info')?.classList.remove('show');
@@ -499,7 +517,7 @@ const placePins=()=>{const w=stage.clientWidth,h=stage.clientHeight;
   p.style.display='';p.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-100%)`;});};
 const showInfo=k=>{const m=(window.KK_MACHINES||[]).find(x=>x.k===k);if(!m)return;
  document.getElementById('info-t').textContent=m.n;document.getElementById('info-d').textContent=m.d;document.getElementById('info-r').textContent=m.r;
- const b=document.getElementById('info-b');b.dataset.ask=m.q;info.classList.add('show');};
+ const b=document.getElementById('info-b');b.dataset.ask='book:'+m.k;info.classList.add('show');};
 document.getElementById('info-x').addEventListener('click',()=>info.classList.remove('show'));
 Object.entries(pins).forEach(([k,p])=>{p.addEventListener('click',()=>showInfo(k));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showInfo(k)}})});
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
