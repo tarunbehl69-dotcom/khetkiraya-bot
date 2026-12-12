@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer}
  .pitch{position:relative;left:auto;top:auto;padding:4px 16px 18px;max-width:none}
  .pitch p{font-size:17px}
  .stage{position:relative;height:62vh;min-height:380px}
- .info{left:12px;right:12px;top:auto;bottom:64px;width:auto}
+ .info{left:12px;right:12px;top:12px;bottom:auto;width:auto}
  .hint{font-size:13px;white-space:normal;text-align:center;width:max-content;max-width:92%}
  .no3d .fallback{position:relative;width:100%}
  .no3d .stage{height:auto;min-height:0}
@@ -306,6 +306,7 @@ df-messenger{z-index:999;position:fixed;--df-messenger-bot-message:#ffffff;--df-
   if(!icon){if(tries<20)setTimeout(()=>ask(q,tries+1),300);return}
   if(typeof m.maximizeChat==='function'){try{m.maximizeChat()}catch(e){icon.click()}}
   else{const cw=deep(m.shadowRoot,'.chat-wrapper')[0];if(!cw||!cw.classList.contains('chat-open')||cw.classList.contains('chat-min'))icon.click()}
+  document.getElementById('info')?.classList.remove('show');
   if(!q)return;
   setTimeout(()=>{const i=deep(m.shadowRoot,'input')[0];if(!i)return;i.value=q;i.dispatchEvent(new Event('input',{bubbles:true,composed:true}));['keypress','keydown'].forEach(t=>i.dispatchEvent(new KeyboardEvent(t,{key:'Enter',keyCode:13,which:13,bubbles:true,composed:true})))},450);
  };
