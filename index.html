@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhetKiraya Chatbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2e7d32;--leaf:#e8f5e9;--soil:#5d4037;--ink:#1b1b1b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--leaf)}
+header{background:var(--green);color:#fff;padding:40px 20px 56px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:0 0 12px}
+header p{margin:0;max-width:560px;font-size:17px;opacity:.95}
+main{padding:32px 20px 140px}
+h2{font-size:20px;margin:0 0 12px;color:var(--soil)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chips span{background:#fff;border:1px solid #c8e6c9;border-radius:20px;padding:8px 14px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps div{background:#fff;border-radius:12px;padding:16px}
+.steps b{display:block;color:var(--green)}
+small{display:block;margin-top:28px;color:#555}
+df-messenger{
+  --df-messenger-bot-message:#ffffff;
+  --df-messenger-button-titlebar-color:#2e7d32;
+  --df-messenger-chat-background-color:#f1f8e9;
+  --df-messenger-font-color:#1b1b1b;
+  --df-messenger-send-icon:#2e7d32;
+  --df-messenger-user-message:#c8e6c9;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🚜 KhetKiraya Sahayak</h1>
+    <p>Kheti ka saamaan kiraye pe lijiye ya apna saamaan kiraye pe dekar kamai kijiye. Neeche right side chat button dabaiye aur Hinglish mein baat kijiye.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Aise poochiye</h2>
+    <div class="chips">
+      <span>namaste</span>
+      <span>mujhe tractor chahiye</span>
+      <span>harvester ka rate kya hai</span>
+      <span>apna rotavator kiraye pe dena hai</span>
+      <span>driver milega kya</span>
+      <span>kisi se baat karni hai</span>
+    </div>
+    <h2>Bot kya kar sakta hai</h2>
+    <div class="steps">
+      <div><b>Booking</b>Machine, gaon, date, din aur mobile number lekar request note karta hai.</div>
+      <div><b>Listing</b>Apna tractor ya harvester KhetKiraya pe kiraye ke liye daaliye.</div>
+      <div><b>Rate aur FAQ</b>Rate, payment, driver aur KhetKiraya ke baare mein jawab.</div>
+    </div>
+    <small>Rates shown by the bot are sample figures. Built with Google Dialogflow ES.</small>
+  </div>
+</main>
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="KhetKiraya"
+  agent-id="fcfe037a-f972-4425-b9c3-39645da05bf1"
+  language-code="en"
+  expand="true"
+></df-messenger>
+</body>
+</html>
